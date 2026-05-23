@@ -67,50 +67,50 @@ window.TEAM_DATA = {
 
     {
       kind: "greek-terms",
-      title: "Six words to slow the room down",
-      blurb: "These six terms carry the exegetical freight. Translate each one out loud the first time, then trust the words to do their work.",
+      title: "Six words worth slowing down for",
+      blurb: "These six terms carry the weight of the paragraph. Read the Greek, hold the English gloss, and let the note explain what each one is doing in the sentence.",
       terms: [
         {
           greek: "ἱλαστήριον",
           gloss: "mercy seat / propitiation",
           ref: "3:25",
           note: "The same word the Septuagint uses for the gold lid on the ark in Exodus 25:17 — the kapporeth. Paul calls Jesus the kapporeth: the throne where God meets his people and where blood is sprinkled.",
-          cue: "Lead with the Old Testament picture, not the abstract noun. The room should see the ark before they hear 'propitiation.'"
+          cue: "Hold the picture of the ark in mind as you read. The word 'propitiation' only lands once the kapporeth is already in view."
         },
         {
           greek: "ἔνδειξις",
           gloss: "public demonstration, sworn proof",
           ref: "3:25, 3:26",
           note: "Forensic register. A piece of evidence laid out in open court. Used twice in two verses to underline that the cross is not God's hidden act — it is his sworn testimony to his own character.",
-          cue: "Lift the word twice when you read the verses. The repetition is Paul's emphasis, not the translator's."
+          cue: "Notice the word twice in two verses. The repetition is Paul's own emphasis, not an accident of translation."
         },
         {
           greek: "πάρεσις",
           gloss: "passing-over, deliberate non-prosecution",
           ref: "3:25",
           note: "Not ἄφεσις (release, forgiveness). BDAG glosses πάρεσις as 'deliberate disregard, letting go unpunished.' Old Testament saints' sins were not waived — they were held in abeyance pending the cross.",
-          cue: "Distinguish πάρεσις from πάσχα (Passover). They are not the same word and not the same idea."
+          cue: "Do not hear 'Passover' in πάρεσις. Different word, different idea — and the distinction shapes how Old Testament saints were saved."
         },
         {
           greek: "ἀνοχή",
           gloss: "forbearance, restrained patience",
           ref: "3:25",
           note: "Not weakness, not winking. God's restraint is itself a verdict: he is patient because he has a plan, and the plan is Jesus. Paul will name ἀνοχή again at Romans 2:4.",
-          cue: "Tie this to Acts 17:30 — the times of ignorance God overlooked. Forbearance is not approval; it is judgment held in trust."
+          cue: "Compare Acts 17:30 — the times of ignorance God overlooked. Forbearance is not approval; it is judgment held in trust until the cross."
         },
         {
           greek: "δίκαιον καὶ δικαιοῦντα",
           gloss: "just, and the one who justifies",
           ref: "3:26",
           note: "Two participial forms from the same root δικ-. God is δίκαιος (he is right) and δικαιοῦντα (he makes right) — at the same time, in the same act. The cross is the only place where these two are not in tension.",
-          cue: "Slow the room here. The whole paragraph rests on the καί."
+          cue: "Sit with the small word καί. The whole paragraph rests on whether both can be true at once — and Paul says yes."
         },
         {
           greek: "πίστεως Ἰησοῦ",
           gloss: "faith in Jesus (objective genitive)",
           ref: "3:26",
-          note: "Contested. Wallace and the Westminster divines read this as objective — our faith, with Jesus as the object. Hays reads it as subjective: Jesus' own faithfulness. v.22's εἰς πάντας τοὺς πιστεύοντας tips the scales toward human believing as the immediate context.",
-          cue: "Take a position out loud. The room will not learn from your hesitation."
+          note: "Two readings: objective genitive — our faith, with Jesus as the object (Wallace; Westminster Standards). Subjective genitive — Jesus' own faithfulness (Hays). v.22's 'εἰς πάντας τοὺς πιστεύοντας' tips us toward the objective reading: human believing is the immediate context.",
+          cue: "Either reading lands you at the same place in this verse: it is Jesus, not we, who carries the weight. Faith is the empty hand."
         }
       ]
     },
@@ -264,7 +264,7 @@ window.TEAM_DATA = {
       term: {
         ref: "δικαιοσύνη θεοῦ",
         label: "righteousness of God",
-        note: "Same words, four jobs in Paul. The interpreter has to ask which job is in the foreground at each occurrence — and at 3:25-26 the answer is: more than one."
+        note: "Same words, four jobs in Paul. At each occurrence the question to ask is: which job is in the foreground here? Romans 3:25-26 answers: more than one at once."
       },
       facets: [
         {
