@@ -1029,6 +1029,375 @@ section.teach {
   }
 }
 
+/* Throne-scene — the central image of the sermon */
+.throne-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.throne-svg {
+  width: 100%;
+  height: auto;
+  max-height: 56vh;
+  display: block;
+}
+.throne-svg .kapporeth,
+.throne-svg .ark {
+  fill: oklch(0.78 0.10 80);
+  stroke: oklch(0.42 0.08 60);
+  stroke-width: 1.5;
+}
+.throne-svg .ark { fill: oklch(0.72 0.09 80); }
+.throne-svg .ark-bands { stroke: oklch(0.42 0.08 60); }
+.throne-svg .cherub path,
+.throne-svg .cherub circle {
+  fill: var(--ink-body);
+  stroke: var(--ink-body);
+  opacity: 0.85;
+}
+.throne-svg .cherub path[fill="none"] {
+  fill: none;
+  stroke: var(--ink-body);
+}
+.throne-svg .throne-label {
+  font-family: var(--font-prose);
+  font-size: 18px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 600;
+  fill: var(--ink-faint);
+  transition: fill var(--t-slow) var(--ease-out), letter-spacing var(--t-slow) var(--ease-out);
+}
+.throne-svg .throne-tick {
+  stroke: var(--ink-faint);
+  opacity: 0.6;
+  transition: stroke var(--t-slow) var(--ease-out);
+}
+.throne-svg.sprinkled .throne-label {
+  fill: var(--accent);
+  letter-spacing: 0.4em;
+  font-weight: 700;
+}
+.throne-svg.sprinkled .throne-tick {
+  stroke: var(--accent);
+  opacity: 1;
+}
+.throne-svg .drop {
+  fill: oklch(0.42 0.18 25);
+  opacity: 0;
+}
+.throne-svg .drop.animating {
+  animation: throne-drop 0.9s var(--ease-out) forwards;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes throne-drop {
+  0%   { transform: translateY(0);    opacity: 0; }
+  20%  { opacity: 0.95; }
+  85%  { transform: translateY(120px); opacity: 0.95; }
+  100% { transform: translateY(120px); opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .throne-svg .drop.animating { animation: none; opacity: 0.85; transform: translateY(120px); }
+}
+.throne-controls {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.throne-btn {
+  font: inherit; cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.throne-btn:hover { background: var(--accent); color: var(--bg-page); }
+.throne-btn.ghost { border-color: var(--ink-faint); color: var(--ink-muted); }
+.throne-btn.ghost:hover { background: var(--ink-faint); color: var(--bg-page); }
+.throne-caption {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  text-align: center;
+  max-width: 50ch;
+  margin: 0.6rem auto 0;
+  line-height: 1.5;
+}
+
+/* Tabernacle-walk — Day of Atonement floor plan */
+.tabwalk {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+.tabwalk-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.tabwalk-svg {
+  width: 100%;
+  height: auto;
+  max-height: 50vh;
+  display: block;
+}
+.tabwalk-svg .court,
+.tabwalk-svg .holy,
+.tabwalk-svg .hoh {
+  fill: oklch(0.95 0.02 80);
+  stroke: var(--border-card);
+  stroke-width: 1.5;
+}
+.tabwalk-svg .holy { fill: oklch(0.92 0.02 80); }
+.tabwalk-svg .hoh  { fill: oklch(0.88 0.03 60); }
+.tabwalk-svg .veil { stroke: var(--accent); }
+.tabwalk-svg .altar,
+.tabwalk-svg .ark-icon {
+  fill: oklch(0.72 0.09 80);
+  stroke: oklch(0.42 0.08 60);
+  stroke-width: 1;
+}
+.tabwalk-svg .map-label {
+  font-family: var(--font-prose);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--ink-faint);
+  font-weight: 600;
+}
+.tabwalk-svg .priest {
+  fill: var(--accent);
+  stroke: var(--bg-page);
+  stroke-width: 2;
+  transition: cx var(--t-slow) var(--ease-out), cy var(--t-slow) var(--ease-out);
+}
+.tabwalk-svg .scapegoat {
+  opacity: 0;
+  transition: transform var(--t-slow) var(--ease-out), opacity var(--t-slow) var(--ease-out);
+}
+.tabwalk-svg .scapegoat ellipse,
+.tabwalk-svg .scapegoat circle { fill: var(--ink-body); opacity: 0.7; }
+.tabwalk-svg .scapegoat line { stroke: var(--ink-body); }
+.tabwalk[data-region="exit"] .scapegoat {
+  opacity: 1;
+  transform: translate(740px, 180px);
+}
+.tabwalk-svg .blood-on-ark { opacity: 0; transition: opacity var(--t-slow); }
+.tabwalk-svg .ark-drop { fill: oklch(0.42 0.18 25); }
+.tabwalk[data-region="ark"] .blood-on-ark { opacity: 1; }
+.tabwalk-note {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink-muted);
+  border-left: 3px solid var(--accent);
+  padding: 0.4rem 0 0.4rem 1.2rem;
+  min-height: 2.6rem;
+  margin: 0;
+}
+.tabwalk-stations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.tabwalk-step {
+  font: inherit; cursor: pointer;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--border-card);
+  padding: 0.9rem 0.2rem;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.8rem;
+  align-items: baseline;
+  color: var(--ink-body);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.tabwalk-step .num {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+.tabwalk-step .lbl {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.tabwalk-step[data-state="active"] {
+  border-top-color: var(--accent);
+  color: var(--accent);
+}
+.tabwalk-step[data-state="active"] .num { color: var(--accent); }
+.tabwalk-step.ghost { color: var(--ink-faint); }
+
+@media (max-width: 860px) {
+  .tabwalk { grid-template-columns: 1fr; }
+}
+
+/* Two-goats — Lev 16 expiation + propitiation as two scenes that resolve into Christ */
+.two-goats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+.two-goats-bottom {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ink-body);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 1.5rem;
+  margin: 1rem 0 0;
+  max-width: 56ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.goat-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.goat-eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+.goat-label {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.goat-stage {
+  position: relative;
+  padding: 1rem 0.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+.goat-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
+}
+.goat-svg .goat ellipse,
+.goat-svg .goat circle { fill: var(--ink-body); opacity: 0.85; }
+.goat-svg .goat line { stroke: var(--ink-body); }
+.goat-svg .mini-kapporeth {
+  fill: oklch(0.78 0.10 80);
+  stroke: oklch(0.42 0.08 60);
+  stroke-width: 1.5;
+  opacity: 0.4;
+  transition: opacity var(--t-slow) var(--ease-out);
+}
+.goat-svg .mini-kap-label {
+  font-family: var(--font-prose);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  fill: var(--ink-faint);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--t-slow);
+}
+.goat-svg .blood-arrow line,
+.goat-svg .blood-arrow polygon {
+  fill: oklch(0.42 0.18 25);
+  stroke: oklch(0.42 0.18 25);
+  opacity: 0;
+  transform-origin: 140px 160px;
+  transform: scaleY(0);
+  transition: transform 0.8s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+.goat-scene.active .blood-arrow line,
+.goat-scene.active .blood-arrow polygon {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.goat-scene.active .mini-kapporeth {
+  opacity: 1;
+}
+.goat-scene.active .mini-kap-label { opacity: 1; }
+.goat-svg .goat-walking {
+  transition: transform 1.2s var(--ease-out);
+}
+.goat-scene.goat-right.active .goat-walking {
+  transform: translate(320px, 180px);
+}
+.goat-svg .wilderness-label,
+.goat-svg .ground {
+  fill: var(--ink-faint);
+  stroke: var(--ink-faint);
+}
+.goat-svg .wilderness-label {
+  font-family: var(--font-prose);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.goat-btn {
+  font: inherit; cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.goat-btn:hover { background: var(--accent); color: var(--bg-page); }
+.goat-scene.active .goat-btn { opacity: 0.5; }
+.goat-text {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0;
+}
+.goat-result {
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-body);
+  font-weight: 700;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goat-svg .blood-arrow line,
+  .goat-svg .blood-arrow polygon,
+  .goat-svg .goat-walking,
+  .tabwalk-svg .priest,
+  .tabwalk-svg .scapegoat { transition: none; }
+}
+
+@media (max-width: 768px) {
+  .two-goats { grid-template-columns: 1fr; }
+}
+
 /* EQUIP — big idea is the focal element, cards support it */
 .eq-bigidea {
   font-size: clamp(1.8rem, 3.6vw, 2.8rem);

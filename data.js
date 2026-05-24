@@ -116,23 +116,12 @@ window.TEAM_DATA = {
     },
 
     {
-      kind: "image-board",
-      title: "The royal throne room you were born into",
-      blurb: "The tabernacle was not a chapel. It was a king's court. The lid of the ark — the kapporeth — was the throne. Jesus is that lid.",
-      images: [
-        {
-          src: "",
-          alt: "Tabernacle floor plan showing the outer court, holy place, and holy of holies with the ark.",
-          caption: "Tabernacle floor plan — outer court, holy place, holy of holies. The ark sat in the inner room; the king sat over the ark.",
-          source: "REPLACE: Logos Factbook entry 'Tabernacle' (Faithlife Study Bible) or a public-domain plate."
-        },
-        {
-          src: "",
-          alt: "Diagram of the Ark of the Covenant with the kapporeth lid and two cherubim facing each other.",
-          caption: "Ark + kapporeth. Two cherubim face each other across the gold lid; the throne is the empty space between them.",
-          source: "REPLACE: Logos Factbook entry 'Ark of the Covenant' or a public-domain plate."
-        }
-      ]
+      kind: "throne-scene",
+      title: "The throne becomes a mercy seat",
+      blurb: "Two cherubim face each other across the gold lid of the ark — the kapporeth. The throne is the empty space between them. Sprinkle the blood and watch the throne change names.",
+      initialLabel: "throne",
+      sprinkledLabel: "mercy seat",
+      caption: "Lev 16:14 — Aaron sprinkles the blood on the kapporeth, eastward, seven times. The throne does not move; what sits over it changes everything beneath it."
     },
 
     {
@@ -176,65 +165,57 @@ window.TEAM_DATA = {
     },
 
     {
-      kind: "courtroom-chain",
-      title: "Day of Atonement — walk the ritual once",
-      blurb: "Leviticus 16. One man, one day, one path. Click each station; the bottom note explains it.",
-      nodes: [
+      kind: "tabernacle-walk",
+      title: "Day of Atonement — walk the rooms",
+      blurb: "Leviticus 16. One man, one day, one path through the tabernacle's three rooms. Click each station; the priest dot moves with you, and the note explains what just happened.",
+      stations: [
         {
-          ref: "the court",
-          label: "Two animals chosen",
+          label: "Two animals chosen at the court",
+          region: "court",
           note: "Two: one goat 'for the LORD' and one 'for Azazel.' Both bear the weight of the people's sin; only one of them dies."
         },
         {
-          ref: "altar",
-          label: "The LORD's goat slain",
-          note: "Its blood is caught in a bowl. Without blood there is no atonement (Lev 17:11)."
+          label: "The LORD's goat slain at the altar",
+          region: "altar",
+          note: "Its blood is caught in a bowl. Without the shedding of blood there is no atonement (Lev 17:11)."
         },
         {
-          ref: "the veil",
-          label: "Behind the curtain",
-          note: "Once a year, one man, with blood and incense, passes through the veil into the holy of holies."
+          label: "Behind the veil",
+          region: "veil",
+          note: "Once a year, one man, with blood and incense, passes through the veil into the holy of holies. Outside, the people wait."
         },
         {
-          ref: "the throne",
           label: "Blood on the kapporeth",
-          note: "He sprinkles the blood eastward on the lid of the ark — onto the throne itself. The throne becomes a mercy seat.",
-          terminal: true
+          region: "ark",
+          note: "He sprinkles the blood eastward on the lid of the ark — onto the throne itself. The throne becomes a mercy seat."
         },
         {
-          ref: "the wilderness",
-          label: "The scapegoat sent away",
-          note: "Sins symbolically laid on the second goat, who is driven out of the camp. Expiation: your sins removed from God's presence."
+          label: "The scapegoat sent out of the camp",
+          region: "exit",
+          note: "Sins symbolically laid on the second goat, who is driven out of the camp into the wilderness. Expiation: your sins removed from God's presence."
         }
       ]
     },
 
     {
-      kind: "contrast-board",
-      title: "One cross, two answers",
-      blurb: "Theologians sometimes split expiation and propitiation. Paul's one word ἱλαστήριον refuses the split. Both, at once, in the same act.",
-      columns: [
-        {
-          kicker: "expiation",
-          heading: "your sins are removed",
-          summary: "The scapegoat carries our guilt out of the camp; the believer is no longer marked by sin in God's presence.",
-          items: [
-            "the goat for Azazel — Lev 16:21",
-            "not counted against you — 2 Cor 5:19",
-            "as far as east from west — Ps 103:12"
-          ]
-        },
-        {
-          kicker: "propitiation",
-          heading: "God's face is turned toward you",
-          summary: "The blood sprinkled on the throne secures peace; the believer is met with a smile, not a scowl.",
-          items: [
-            "the goat for the LORD — Lev 16:15",
-            "wrath satisfied — Rom 5:9",
-            "the LORD's face shining — Num 6:24-26"
-          ]
-        }
-      ]
+      kind: "two-goats",
+      title: "Two goats. One ἱλαστήριον. Both in Christ.",
+      blurb: "Theologians sometimes split expiation and propitiation. Paul's one Greek word ἱλαστήριον refuses the split. Watch the two goats do their two jobs — and meet in Jesus.",
+      left: {
+        ref: "Lev 16:15",
+        label: "the LORD's goat",
+        action: "slain",
+        text: "The blood sprinkled on the throne secures peace; God's face is turned toward you. The wrath your sin earned is satisfied at the kapporeth.",
+        result: "propitiation"
+      },
+      right: {
+        ref: "Lev 16:21",
+        label: "the scapegoat",
+        action: "sent",
+        text: "Sins symbolically laid on the second goat, who is driven into the wilderness. Your guilt is carried out of God's presence — as far as east from west.",
+        result: "expiation"
+      },
+      bottom: "Both goats, in one ritual, in one word. Jesus is both — the lamb whose blood is sprinkled on the throne, and the scapegoat carrying your sin out of the camp."
     },
 
     {

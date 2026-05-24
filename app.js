@@ -474,6 +474,233 @@
           }).join("")}
         </div>
       `;
+    },
+
+    "throne-scene"(el, block) {
+      const initial = block.initialLabel || "throne";
+      const sprinkled = block.sprinkledLabel || "MERCY SEAT";
+      el.innerHTML = `
+        <div class="teach-head">
+          <h2 class="title">${escapeHtml(block.title)}</h2>
+          ${block.blurb ? `<p class="blurb">${escapeHtml(block.blurb)}</p>` : ""}
+        </div>
+        <div class="throne-scene">
+          <svg class="throne-svg" viewBox="0 0 800 420" role="img"
+               aria-label="Ark of the covenant with kapporeth lid, flanked by two cherubim. A button below sprinkles seven drops of blood onto the lid.">
+            <g class="cherub left" transform="translate(150,200)">
+              <path d="M0,60 q-50,-90 -90,-30 q70,-10 80,40 z" />
+              <path d="M0,60 q-30,-50 -40,-90 q40,30 50,80 z" />
+              <circle cx="0" cy="70" r="12" />
+              <path d="M-20,80 q20,30 40,0" fill="none" stroke-width="2" />
+            </g>
+            <g class="cherub right" transform="translate(650,200)">
+              <path d="M0,60 q50,-90 90,-30 q-70,-10 -80,40 z" />
+              <path d="M0,60 q30,-50 40,-90 q-40,30 -50,80 z" />
+              <circle cx="0" cy="70" r="12" />
+              <path d="M-20,80 q20,30 40,0" fill="none" stroke-width="2" />
+            </g>
+            <text class="throne-label" x="400" y="120" text-anchor="middle" data-label="${escapeHtml(initial)}">${escapeHtml(initial)}</text>
+            <line class="throne-tick" x1="320" y1="135" x2="480" y2="135" stroke-width="1" />
+            <rect class="kapporeth" x="240" y="180" width="320" height="32" rx="2" />
+            <rect class="ark" x="270" y="212" width="260" height="120" rx="1" />
+            <g class="ark-bands" stroke-width="2" fill="none">
+              <line x1="270" y1="240" x2="530" y2="240" />
+              <line x1="270" y1="290" x2="530" y2="290" />
+            </g>
+            <g class="drops" aria-hidden="true">
+              ${[0,1,2,3,4,5,6].map(i => {
+                const cx = 290 + i * 36;
+                return `<circle class="drop" data-i="${i}" cx="${cx}" cy="60" r="6" />`;
+              }).join("")}
+            </g>
+          </svg>
+          <div class="throne-controls">
+            <button type="button" class="throne-btn" data-action="sprinkle">Sprinkle the blood</button>
+            <button type="button" class="throne-btn ghost" data-action="reset">Reset</button>
+          </div>
+          ${block.caption ? `<p class="throne-caption">${escapeHtml(block.caption)}</p>` : ""}
+        </div>
+      `;
+      const svg = el.querySelector(".throne-svg");
+      const label = svg.querySelector(".throne-label");
+      const drops = $$(".drop", svg);
+      function sprinkle() {
+        svg.classList.add("sprinkled");
+        drops.forEach((d, i) => {
+          d.style.setProperty("--delay", `${i * 0.18}s`);
+          d.classList.remove("animating");
+          // force reflow so re-trigger works
+          void d.getBoundingClientRect();
+          d.classList.add("animating");
+        });
+        label.textContent = sprinkled;
+      }
+      function reset() {
+        svg.classList.remove("sprinkled");
+        drops.forEach(d => d.classList.remove("animating"));
+        label.textContent = initial;
+      }
+      el.addEventListener("click", (e) => {
+        const btn = e.target.closest(".throne-btn");
+        if (!btn) return;
+        if (btn.dataset.action === "sprinkle") sprinkle();
+        else if (btn.dataset.action === "reset") reset();
+      });
+    },
+
+    "tabernacle-walk"(el, block) {
+      const stations = block.stations || [];
+      el.innerHTML = `
+        <div class="teach-head">
+          <h2 class="title">${escapeHtml(block.title)}</h2>
+          ${block.blurb ? `<p class="blurb">${escapeHtml(block.blurb)}</p>` : ""}
+        </div>
+        <div class="tabwalk">
+          <div class="tabwalk-stage">
+            <svg class="tabwalk-svg" viewBox="0 0 800 360" role="img"
+                 aria-label="Tabernacle floor plan. Outer court on the left, holy place center, holy of holies on the right with the ark. A small marker tracks the high priest moving through five stations of the Day of Atonement.">
+              <rect class="court"  x="20"  y="60"  width="540" height="240" rx="2" />
+              <rect class="holy"   x="240" y="100" width="280" height="160" rx="2" />
+              <rect class="hoh"    x="440" y="100" width="80"  height="160" rx="2" />
+              <line class="veil" x1="440" y1="100" x2="440" y2="260" stroke-width="3" />
+              <rect class="altar" x="80"  y="170" width="40" height="40" />
+              <rect class="ark-icon" x="465" y="155" width="30" height="50" />
+              <text class="map-label" x="160" y="50">outer court</text>
+              <text class="map-label" x="350" y="92">holy place</text>
+              <text class="map-label" x="480" y="92" text-anchor="middle">holy of holies</text>
+              <text class="map-label" x="100" y="225" text-anchor="middle">altar</text>
+              <text class="map-label" x="480" y="220" text-anchor="middle">ark</text>
+              <g class="scapegoat" transform="translate(560,180)">
+                <ellipse cx="0" cy="0" rx="20" ry="10" />
+                <circle cx="18" cy="-4" r="6" />
+                <line x1="-12" y1="8" x2="-12" y2="16" stroke-width="2" />
+                <line x1="12" y1="8" x2="12" y2="16" stroke-width="2" />
+              </g>
+              <circle class="priest" cx="100" cy="190" r="8" />
+              <g class="blood-on-ark" aria-hidden="true">
+                <circle class="ark-drop" cx="475" cy="135" r="3" />
+                <circle class="ark-drop" cx="483" cy="138" r="3" />
+                <circle class="ark-drop" cx="468" cy="138" r="3" />
+              </g>
+            </svg>
+            <p class="tabwalk-note" aria-live="polite"></p>
+          </div>
+          <ol class="tabwalk-stations">
+            ${stations.map((s, i) => `
+              <li>
+                <button type="button" class="tabwalk-step" data-i="${i}" data-region="${escapeHtml(s.region)}">
+                  <span class="num">${i + 1}</span>
+                  <span class="lbl">${escapeHtml(s.label)}</span>
+                </button>
+              </li>
+            `).join("")}
+            <li>
+              <button type="button" class="tabwalk-step ghost" data-i="-1" data-region="reset">
+                <span class="num">·</span>
+                <span class="lbl">reset</span>
+              </button>
+            </li>
+          </ol>
+        </div>
+      `;
+      // Approximate region centers in viewBox coords.
+      const regions = {
+        court:  { x: 100, y: 190 },
+        altar:  { x: 100, y: 190 },
+        veil:   { x: 430, y: 180 },
+        ark:    { x: 480, y: 180 },
+        exit:   { x: 740, y: 180 }
+      };
+      const tabwalk = el.querySelector(".tabwalk");
+      const svg = el.querySelector(".tabwalk-svg");
+      const priest = svg.querySelector(".priest");
+      const note = el.querySelector(".tabwalk-note");
+      const steps = $$(".tabwalk-step", el);
+
+      function go(i, region) {
+        steps.forEach(s => s.dataset.state = (Number(s.dataset.i) === i ? "active" : ""));
+        tabwalk.dataset.region = region;
+        if (region === "reset") {
+          priest.setAttribute("cx", regions.court.x);
+          priest.setAttribute("cy", regions.court.y);
+          note.textContent = "";
+          return;
+        }
+        const r = regions[region] || regions.court;
+        priest.setAttribute("cx", r.x);
+        priest.setAttribute("cy", r.y);
+        const station = stations[i];
+        note.textContent = station ? station.note || "" : "";
+      }
+
+      tabwalk.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tabwalk-step");
+        if (!btn) return;
+        go(Number(btn.dataset.i), btn.dataset.region);
+      });
+    },
+
+    "two-goats"(el, block) {
+      el.innerHTML = `
+        <div class="teach-head">
+          <h2 class="title">${escapeHtml(block.title)}</h2>
+          ${block.blurb ? `<p class="blurb">${escapeHtml(block.blurb)}</p>` : ""}
+        </div>
+        <div class="two-goats">
+          <article class="goat-scene goat-left">
+            <span class="goat-eyebrow">${escapeHtml(block.left.ref)}</span>
+            <h3 class="goat-label">${escapeHtml(block.left.label)}</h3>
+            <div class="goat-stage" data-action="${escapeHtml(block.left.action)}">
+              <svg class="goat-svg" viewBox="0 0 280 220" role="img"
+                   aria-label="The LORD's goat is slain; a blood arrow rises to the mercy seat above.">
+                <rect class="mini-kapporeth" x="100" y="20" width="80" height="14" rx="2" />
+                <text class="mini-kap-label" x="140" y="14" text-anchor="middle">kapporeth</text>
+                <g class="blood-arrow">
+                  <line x1="140" y1="160" x2="140" y2="46" stroke-width="4" />
+                  <polygon points="132,52 148,52 140,38" />
+                </g>
+                <g class="goat" transform="translate(140,180)">
+                  <ellipse cx="0" cy="0" rx="38" ry="16" />
+                  <circle cx="34" cy="-6" r="10" />
+                  <line x1="-22" y1="14" x2="-22" y2="28" stroke-width="3" />
+                  <line x1="20" y1="14" x2="20" y2="28" stroke-width="3" />
+                </g>
+              </svg>
+              <button type="button" class="goat-btn" data-side="left">sprinkle the blood</button>
+            </div>
+            <p class="goat-text">${escapeHtml(block.left.text)}</p>
+            <p class="goat-result">${escapeHtml(block.left.result)}</p>
+          </article>
+          <article class="goat-scene goat-right">
+            <span class="goat-eyebrow">${escapeHtml(block.right.ref)}</span>
+            <h3 class="goat-label">${escapeHtml(block.right.label)}</h3>
+            <div class="goat-stage" data-action="${escapeHtml(block.right.action)}">
+              <svg class="goat-svg" viewBox="0 0 280 220" role="img"
+                   aria-label="The scapegoat is sent into the wilderness, sliding out of frame to the right.">
+                <line class="ground" x1="0" y1="200" x2="280" y2="200" stroke-dasharray="4 6" stroke-width="2" />
+                <text class="wilderness-label" x="248" y="40" text-anchor="end">wilderness →</text>
+                <g class="goat goat-walking" transform="translate(80,180)">
+                  <ellipse cx="0" cy="0" rx="38" ry="16" />
+                  <circle cx="34" cy="-6" r="10" />
+                  <line x1="-22" y1="14" x2="-22" y2="28" stroke-width="3" />
+                  <line x1="20" y1="14" x2="20" y2="28" stroke-width="3" />
+                </g>
+              </svg>
+              <button type="button" class="goat-btn" data-side="right">send the scapegoat</button>
+            </div>
+            <p class="goat-text">${escapeHtml(block.right.text)}</p>
+            <p class="goat-result">${escapeHtml(block.right.result)}</p>
+          </article>
+          ${block.bottom ? `<p class="two-goats-bottom">${escapeHtml(block.bottom)}</p>` : ""}
+        </div>
+      `;
+      el.addEventListener("click", (e) => {
+        const btn = e.target.closest(".goat-btn");
+        if (!btn) return;
+        const scene = btn.closest(".goat-scene");
+        if (!scene) return;
+        scene.classList.toggle("active");
+      });
     }
   };
 

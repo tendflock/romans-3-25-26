@@ -4,7 +4,8 @@ const KNOWN_TEACH_KINDS = new Set([
   "catena", "greek-terms", "courtroom-chain", "body-parts",
   "hebrew-terms", "phrase-mosaic", "historical-context", "theological-categories",
   "verdict-hinge", "contrast-board", "witness-map", "faith-receive", "scope-wall",
-  "grammar-flow", "facet-board", "image-board"
+  "grammar-flow", "facet-board", "image-board",
+  "throne-scene", "tabernacle-walk", "two-goats"
 ]);
 
 const KNOWN_MISSION_TAGS = new Set(["evangelism", "apologetics", "home", "abroad"]);

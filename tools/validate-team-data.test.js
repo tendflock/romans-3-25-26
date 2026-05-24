@@ -123,5 +123,53 @@ test("accepts image-board teach kind", () => {
   assert.equal(result.ok, true, JSON.stringify(result.errors));
 });
 
+test("accepts throne-scene teach kind", () => {
+  const data = makeValidData();
+  data.teach[0] = {
+    kind: "throne-scene",
+    title: "Throne becomes mercy seat",
+    blurb: "Click sprinkle.",
+    initialLabel: "throne",
+    sprinkledLabel: "MERCY SEAT",
+    caption: "Lev 16:14 — eastward, seven times."
+  };
+  const result = validate(data);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+});
+
+test("accepts tabernacle-walk teach kind", () => {
+  const data = makeValidData();
+  data.teach[0] = {
+    kind: "tabernacle-walk",
+    title: "Day of Atonement walk",
+    blurb: "Five stations.",
+    stations: [
+      { label: "Two animals chosen", region: "court", note: "Lev 16:7" },
+      { label: "LORD's goat slain",  region: "altar", note: "Lev 16:15" },
+      { label: "Behind the curtain", region: "veil",  note: "Lev 16:12" },
+      { label: "Blood on the lid",   region: "ark",   note: "Lev 16:14" },
+      { label: "Scapegoat sent out", region: "exit",  note: "Lev 16:21" }
+    ]
+  };
+  const result = validate(data);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+});
+
+test("accepts two-goats teach kind", () => {
+  const data = makeValidData();
+  data.teach[0] = {
+    kind: "two-goats",
+    title: "One ἱλαστήριον, two goats",
+    blurb: "Both, at once.",
+    left:  { label: "LORD's goat", action: "slain",  result: "PROPITIATION",
+             text: "Blood arrow up to the mercy seat.", ref: "Lev 16:15" },
+    right: { label: "scapegoat",   action: "sent",   result: "EXPIATION",
+             text: "Goat sent away into wilderness.", ref: "Lev 16:21" },
+    bottom: "Both fulfilled in Christ."
+  };
+  const result = validate(data);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

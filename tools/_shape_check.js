@@ -32,7 +32,12 @@ const require_fields = {
                       centerFields: ["ref", "label", "note"],
                       row: ["ref", "label", "note"] },
   "verdict-hinge":  { top: ["left", "turn", "right"],
-                      sideFields: ["label", "text", "items"] }
+                      sideFields: ["label", "text", "items"] },
+  "throne-scene":   { top: ["initialLabel", "sprinkledLabel"] /* caption optional */ },
+  "tabernacle-walk":{ top: ["stations"],
+                      row: ["label", "region", "note"] },
+  "two-goats":      { top: ["left", "right"],
+                      sideFields: ["ref", "label", "action", "text", "result"] }
 };
 
 function check(block, idx) {
@@ -73,7 +78,7 @@ function check(block, idx) {
   if (spec.sideFields) {
     ["left", "right"].forEach(side => {
       if (block[side]) spec.sideFields.forEach(f => {
-        if (block[side][f] === undefined) errs.push(`teach[${idx}] verdict-hinge.${side}: missing "${f}"`);
+        if (block[side][f] === undefined) errs.push(`teach[${idx}] ${block.kind}.${side}: missing "${f}"`);
       });
     });
   }
